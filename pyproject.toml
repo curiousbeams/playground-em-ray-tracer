@@ -1,0 +1,31 @@
+[project]
+name = "playground-em-ray-tracer"
+version = "0.1.0"
+description = "Interactive tour of em-ray-tracer, differentiable electron ray tracing in torch"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "em-ray-tracer",          # the package being toured, pinned below
+    "torch>=2.7",             # CPU wheels, pinned to the CPU index below
+    "numpy>=2",
+    "matplotlib>=3.9",
+    "ipympl>=0.10.0",
+    "ipywidgets>=8.1.8",
+    # ipykernel 7 runs widget messages on a subshell thread, so ipympl renders a figure while
+    # a callback on the main thread is redrawing it; 6 keeps every message on one thread
+    "ipykernel>=6.29,<7",
+    "jupyterlab>=4.5.3",
+    "jupyterlab-myst>=2.6.0",
+]
+
+[tool.uv.sources]
+# A commit tarball rather than git+https, so the slim image needs no git.
+em-ray-tracer = { url = "https://github.com/curiousbeams/em-ray-tracer/archive/61e8d54d0ed7b4203aee17f62166921c28029ed7.tar.gz" }
+# The default Linux torch wheel pulls in the CUDA libraries, several GB the
+# CPU-only container never uses.
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

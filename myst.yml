@@ -1,0 +1,92 @@
+# See docs at: https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  id: curious-beams-playground-em-ray-tracer
+  title: 'em-ray-tracer: Differentiable Electron Ray Tracing'
+  short_title: em-ray-tracer
+  description: >-
+    An interactive tour of em-ray-tracer, a torch package that traces electrons through
+    thin elements, analytic, sampled and three-dimensional fields, fits the aberrations of
+    the rays it traces, and optimizes any of its parameters by automatic differentiation.
+  keywords:
+    - electron optics
+    - ray tracing
+    - aberrations
+    - automatic differentiation
+    - scanning electron microscopy
+  github: https://github.com/curiousbeams/playground-em-ray-tracer
+  jupyter: true
+  # jupyter:
+  #   server:
+  #     url: 'http://localhost:8888'
+  #     token: 'playground'
+  open_access: true
+  license: CC-BY-4.0
+  thumbnail: ./figures/thumbnail.png
+  requirements:
+    - 'Dockerfile'
+    - requirements.txt
+  resources:
+    - notebooks/**/*
+  exports:
+    - format: meca
+  exclude:
+    - README.md
+    - notebooks/__pycache__/**
+  authors:
+    - id: skempen
+      name: Stijn Kempen
+      affiliations: [imphys]
+    - id: gvarnavides
+      name: Georgios Varnavides
+      email: g.varnavides@tudelft.nl
+      orcid: 0000-0001-8338-3323
+      affiliations:
+        - id: imphys
+          department: Imaging Physics, Applied Sciences
+          institution: Delft University of Technology
+          address: Gebouw 22, Lorentzweg 1, 2628 CJ, Delft, NL
+          ror: 02e2c7k09
+      roles:
+        - Conceptualization
+        - Funding acquisition
+        - Project administration
+        - Software
+        - Validation
+        - Visualization
+        - Writing - original draft
+  abbreviations:
+    SEM: scanning electron microscope
+    TEM: transmission electron microscope
+    STEM: scanning transmission electron microscope
+    BF: bright field
+    ODE: ordinary differential equation
+    RK4: fourth-order Runge-Kutta
+    LBFGS: limited-memory Broyden-Fletcher-Goldfarb-Shanno
+    FEM: finite element method
+    GPU: graphics processing unit
+    CPU: central processing unit
+    MPS: Metal Performance Shaders
+    RMS: root mean square
+  toc:
+    - file: 00_index.md
+    - title: Optics with the Package
+      children:
+        - file: 01_ray-diagrams.md
+        - file: 02_field-lenses.md
+        - file: 03_larmor-rotation.md
+        - file: 04_non-paraxial.md
+        - file: 05_aberration-fitting.md
+    - title: How the Code is Built
+      children:
+        - file: 06_field-sources.md
+        - file: 07_overlapping-fields.md
+    - title: Differentiable Optics
+      children:
+        - file: 08_optimization.md
+        - file: 09_scaling.md
+    - title: Notebooks
+      children:
+        - pattern: notebooks/*.ipynb
+site:
+  template: book-theme
